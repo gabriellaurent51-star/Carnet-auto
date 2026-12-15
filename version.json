@@ -1,14 +1,14 @@
 {
  "apk": {
-  "code": 13,
-  "name": "1.1.2",
+  "code": 14,
+  "name": "1.1.3",
   "file": "CarnetAuto.apk",
-  "sha256": "111c6e227399bb3e51abd7b1718413a7549994190cc4258a3b9f11f8476477c3",
-  "notes": "Bouton + : Ajouter un véhicule ; voyants avec symboles et check engine"
+  "sha256": "11fb6c67353800fa080d6b79cc8cf9d106f93e94e021fe42bafe1cba4fb47336",
+  "notes": "Mise à jour plus fiable : contourne le cache, réessaie et affiche la cause d'un échec"
  },
  "web": {
-  "version": 4,
-  "minApk": 13,
+  "version": 5,
+  "minApk": 14,
   "file": "app.html",
   "sha256": "785950a27fd5557bd9ead41f0079ea9f209cc698fcf0ba67c28dd11246653f71"
  }
