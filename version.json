@@ -1,15 +1,15 @@
 {
  "apk": {
-  "code": 22,
-  "name": "1.1.11",
-  "file": "CarnetAuto-22.apk",
-  "sha256": "3d22a0188cacfddf1f8177b825633292fc6b8ec34c09d965008b575a1c7b9fa0",
-  "notes": "Journal d'incident : affiche la vraie cause"
+  "code": 23,
+  "name": "1.1.12",
+  "file": "CarnetAuto-23.apk",
+  "sha256": "87f9ea1df006c1df219e05fd41aae2cf3203761833551410edfd9f0a479e740a",
+  "notes": "Bandeau bleu fixe en haut au défilement"
  },
  "web": {
-  "version": 13,
-  "minApk": 22,
-  "file": "app-13.html",
-  "sha256": "1c57fb40d420571a06f9b19de9de6ffb033b2605e67ed1db4431e3f93afda126"
+  "version": 14,
+  "minApk": 23,
+  "file": "app-14.html",
+  "sha256": "91b2545f61ed3ba188a1a2fdda4dd0e3f3213a40a2f0825e40cc10deecd14a46"
  }
 }
