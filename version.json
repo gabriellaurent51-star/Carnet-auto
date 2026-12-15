@@ -1,15 +1,15 @@
 {
  "apk": {
-  "code": 15,
-  "name": "1.1.4",
-  "file": "CarnetAuto-15.apk",
-  "sha256": "977a136871030311fe491fe9698d60e24a327c97ef91803be5e26e8731f7e0e2",
-  "notes": "Mise à jour plus fiable : contourne le cache, réessaie et affiche la cause d'un échec"
+  "code": 16,
+  "name": "1.1.5",
+  "file": "CarnetAuto-16.apk",
+  "sha256": "7c574d4955812f8d6c1987a99385a7192ceacf8aef5c08c3d373efa78c67cb65",
+  "notes": "Correction des exemples affichés dans Ma voiture"
  },
  "web": {
-  "version": 6,
-  "minApk": 15,
-  "file": "app-6.html",
-  "sha256": "785950a27fd5557bd9ead41f0079ea9f209cc698fcf0ba67c28dd11246653f71"
+  "version": 7,
+  "minApk": 16,
+  "file": "app-7.html",
+  "sha256": "e59afe6b41b9e37f1b81093c05fa36d4e143d0a8eaf1e94af5660b1e9405fa26"
  }
 }
