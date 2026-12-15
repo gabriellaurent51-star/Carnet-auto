@@ -1,15 +1,15 @@
 {
  "apk": {
-  "code": 21,
-  "name": "1.1.10",
-  "file": "CarnetAuto-21.apk",
-  "sha256": "9cf65dd915fbd52151caaf9af2d8e606614ce3b914334697ab9b7cdbb6d090b1",
-  "notes": "Protection de toutes les fonctions et affichage du dernier incident au lancement"
+  "code": 22,
+  "name": "1.1.11",
+  "file": "CarnetAuto-22.apk",
+  "sha256": "3d22a0188cacfddf1f8177b825633292fc6b8ec34c09d965008b575a1c7b9fa0",
+  "notes": "Journal d'incident : affiche la vraie cause"
  },
  "web": {
-  "version": 12,
-  "minApk": 21,
-  "file": "app-12.html",
+  "version": 13,
+  "minApk": 22,
+  "file": "app-13.html",
   "sha256": "1c57fb40d420571a06f9b19de9de6ffb033b2605e67ed1db4431e3f93afda126"
  }
 }
