@@ -1,15 +1,15 @@
 {
  "apk": {
-  "code": 23,
-  "name": "1.1.12",
-  "file": "CarnetAuto-23.apk",
-  "sha256": "87f9ea1df006c1df219e05fd41aae2cf3203761833551410edfd9f0a479e740a",
-  "notes": "Bandeau bleu fixe en haut au défilement"
+  "code": 24,
+  "name": "1.1.13",
+  "file": "CarnetAuto-24.apk",
+  "sha256": "2d1e2c59809b21f7aa7ca4d49de7e0385a0bb047c2324371e376a19f9a86b94e",
+  "notes": "Détection immédiate des mises à jour à l'ouverture"
  },
  "web": {
-  "version": 14,
-  "minApk": 23,
-  "file": "app-14.html",
+  "version": 15,
+  "minApk": 24,
+  "file": "app-15.html",
   "sha256": "91b2545f61ed3ba188a1a2fdda4dd0e3f3213a40a2f0825e40cc10deecd14a46"
  }
 }

@@ -229,7 +229,7 @@ function decorate(){var app=document.getElementById('app'),root=app.firstElement
  buildChrome();var fresh=window._fresh;window._fresh=false;
  var A=alerts(),urg=A.filter(function(a){return a.urg;}).length;
  var h=root.querySelector('header');
- if(h){h.style.position='relative';h.style.paddingRight='108px';
+ if(h){h.style.position='sticky';h.style.top='0';h.style.zIndex='6';h.style.paddingRight='108px';
   h.insertAdjacentHTML('beforeend','<button class="hb hbell'+(urg?' urg':'')+'" style="right:58px" aria-label="Notifications">'+ico('bell',20)+(A.length?'<span class="badge'+(urg?' blink':'')+'">'+A.length+'</span>':'')+'</button><button class="hb" style="right:12px" aria-label="Menu">'+ico('menu',20)+'</button>');
   var bs=h.querySelectorAll('.hb');bs[0].addEventListener('click',function(){openPanel('notifs');});bs[1].addEventListener('click',function(){openPanel('drawer');});}
  var nr=root.querySelector('nav a[href="#Rappels"]');if(nr&&(urg-(UPD.st().avail?1:0))>0)nr.insertAdjacentHTML('beforeend','<i class="ndot blink"></i>');
