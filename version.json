@@ -1,15 +1,15 @@
 {
  "apk": {
-  "code": 11,
-  "name": "1.1.0",
+  "code": 12,
+  "name": "1.1.1",
   "file": "CarnetAuto.apk",
-  "sha256": "7aee08e499e968c4a22e81d57724f9b7331c580c44d279e08373f21f17c832a8",
-  "notes": "Carnet protégé par empreintes, achat et vente de voitures avec fiche vérifiable"
+  "sha256": "d7c8caf8f6644a4d4020222385092fdbf1bee8b2bf73bf5a6ada0b0a6c0c206b",
+  "notes": "Menu du bas en icônes, libellé Acheter/Vendre"
  },
  "web": {
-  "version": 2,
-  "minApk": 11,
+  "version": 3,
+  "minApk": 12,
   "file": "app.html",
-  "sha256": "507b999047c3f47eff2782c47aaaf865c8502a46536d88f60cb0ceb8f8a09b14"
+  "sha256": "1fdfb9969a02eceacc4e171fbcbc7fe6f8f96c4464248e302e67dd5c7bb2c36a"
  }
 }
