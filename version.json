@@ -1,15 +1,15 @@
 {
  "apk": {
-  "code": 19,
-  "name": "1.1.8",
-  "file": "CarnetAuto-19.apk",
-  "sha256": "93b378e0dd34bd2af85d257c5b7760601260541bc71d48d9102325db07e8ee57",
-  "notes": "Robustesse : capture des incidents, vérification de mise à jour sécurisée"
+  "code": 20,
+  "name": "1.1.9",
+  "file": "CarnetAuto-20.apk",
+  "sha256": "ac845d185d234abc9c316d2b02292f9d4603d8e8083f4b8222a7e0e841f3bbc0",
+  "notes": "Correctif : plantage du suivi GPS relancé en arrière-plan"
  },
  "web": {
-  "version": 10,
-  "minApk": 19,
-  "file": "app-10.html",
+  "version": 11,
+  "minApk": 20,
+  "file": "app-11.html",
   "sha256": "1c57fb40d420571a06f9b19de9de6ffb033b2605e67ed1db4431e3f93afda126"
  }
 }
