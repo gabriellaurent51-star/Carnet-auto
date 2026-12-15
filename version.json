@@ -1,15 +1,15 @@
 {
  "apk": {
-  "code": 17,
-  "name": "1.1.6",
-  "file": "CarnetAuto-17.apk",
-  "sha256": "93ec5f5b8f12bf999a2da5bb67d1ae96ffdfdacfc3f894a7ff2a2eb1c52e33ab",
-  "notes": "Notification dès qu'une mise à jour est disponible, même application fermée"
+  "code": 18,
+  "name": "1.1.7",
+  "file": "CarnetAuto-18.apk",
+  "sha256": "ee265300bff1cfcbd336928e61336040cb9206f4adca241c6ecf001b9ebd9ca7",
+  "notes": "Pression en bar, kilométrage du compteur, rappel d'entretien selon la durée de vie de l'huile"
  },
  "web": {
-  "version": 8,
-  "minApk": 17,
-  "file": "app-8.html",
-  "sha256": "e59afe6b41b9e37f1b81093c05fa36d4e143d0a8eaf1e94af5660b1e9405fa26"
+  "version": 9,
+  "minApk": 18,
+  "file": "app-9.html",
+  "sha256": "11fdea8a7ceba5915b301289b4613954c4bd27ac3026464f4261c2f6be5dcfc8"
  }
 }
