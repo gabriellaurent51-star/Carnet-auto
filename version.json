@@ -1,15 +1,15 @@
 {
  "apk": {
-  "code": 5,
-  "name": "1.0.5",
+  "code": 10,
+  "name": "1.0.0",
   "file": "CarnetAuto.apk",
-  "sha256": "c391601179058462617d4a98d979d2866ba0bfa0ff22930f0f9c539113877574",
-  "notes": "Version initiale"
+  "sha256": "0643c713ba4790fc6dd3456eee4cef0dc1b1aca36d6364e725a7b15996d6d01e",
+  "notes": "Version 1.0.0 : première version de production"
  },
  "web": {
   "version": 1,
-  "minApk": 5,
+  "minApk": 10,
   "file": "app.html",
-  "sha256": "b2371622ba2778b869106c6878011da6c6c272670b7ee8ffe4be80f690c311bc"
+  "sha256": "b282db01c129367fa3eccf00714f96912b8d2a7fca6d220cb5b77be255d44ef7"
  }
 }
