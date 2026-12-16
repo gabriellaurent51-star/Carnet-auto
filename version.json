@@ -1,15 +1,15 @@
 {
  "apk": {
-  "code": 26,
-  "name": "1.1.15",
-  "file": "CarnetAuto-26.apk",
-  "sha256": "29b13ce47ea948fc80a97e5b07ad4921d7af41e39235348af3f3c32c97acccc7",
-  "notes": "Graissage, fiche sans visa, choix du contact pour l'intervenant"
+  "code": 27,
+  "name": "1.1.16",
+  "file": "CarnetAuto-27.apk",
+  "sha256": "0017e4d4b4e8e4c86b3c3a5462adb0cfef74e0f37de84d89d4ec0ac13a6600a9",
+  "notes": "Ruban publicitaire dynamique à la place des compteurs Trip"
  },
  "web": {
-  "version": 17,
-  "minApk": 26,
-  "file": "app-17.html",
-  "sha256": "eb6af9321363632b6eaec85e92b0867d1e13cfb4480c81b0bb2184e2030de799"
+  "version": 18,
+  "minApk": 27,
+  "file": "app-18.html",
+  "sha256": "6e6ff02c8719fa00784fda4915e00c5aa0e7a9348104fec7fe5575ecbacd9111"
  }
 }

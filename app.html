@@ -226,6 +226,26 @@ function refreshPanels(A,urg){
   return '<button class="di'+(s[0]===curName?' cur':'')+'" data-go="'+s[0]+'"><span class="ic">'+ico(s[1])+'</span>'+s[2]+b+'</button>';}).join('');
  document.getElementById('nlist').innerHTML=A.length?A.map(function(a){return '<button class="ni'+(a.urg?' urg':'')+'" data-go="'+a.go+'"><span class="ic">'+ico(a.ic)+'</span><span><b>'+a.t+'</b>'+a.d+'</span></button>';}).join(''):'<div class="ni"><span class="ic">'+ico('check')+'</span><span><b>Rien à signaler</b>Tout est à jour.</span></div>';
 }
+
+var ADS={i:0,url:'https://raw.githubusercontent.com/gabriellaurent51-star/Carnet-auto/main/pubs.json',
+ list:function(){var l=[];try{var o=JSON.parse(DB.get('ads')||'null');if(o&&o.pubs)l=o.pubs.slice(0,6);}catch(e){}
+  if(!l.length)l=[{t:'Votre publicité ici',d:'Garages, pièces auto, assurance : touchez les automobilistes qui utilisent Carnet Auto.'}];return l;},
+ draw:function(){var el=document.getElementById('ads');if(!el)return;var l=ADS.list();ADS.i=ADS.i%l.length;var a=l[ADS.i]||{};
+  el.innerHTML='';el.style.background=/^#[0-9a-fA-F]{6}$/.test(a.bg||'')?a.bg:'#fff';
+  var tg=document.createElement('div');tg.textContent='PUBLICITÉ';tg.style.cssText='font-size:10px;font-weight:800;letter-spacing:1.2px;color:#55616E';
+  var t=document.createElement('strong');t.textContent=a.t||'';t.style.cssText='display:block;font-size:17px;color:#12457A;margin-top:4px';
+  var d=document.createElement('div');d.textContent=a.d||'';d.style.cssText='font-size:13px;line-height:1.4;color:#16202B;margin-top:4px';
+  var dots=document.createElement('div');dots.style.cssText='display:flex;gap:6px;margin-top:10px;align-items:center';
+  for(var k=0;k<l.length&&l.length>1;k++){var s=document.createElement('i');s.style.cssText='width:'+(k===ADS.i?'18px':'7px')+';height:7px;border-radius:4px;background:'+(k===ADS.i?'#F07C12':'#C7CFD9')+';transition:width .25s';dots.appendChild(s);}
+  if(a.link){var m=document.createElement('span');m.textContent='Touche pour en savoir plus';m.style.cssText='margin-left:auto;font-size:12px;font-weight:700;color:#12457A';dots.appendChild(m);}
+  el.appendChild(tg);el.appendChild(t);el.appendChild(d);el.appendChild(dots);
+  el.style.animation='none';void el.offsetWidth;el.style.animation='rise .35s ease';
+  el.onclick=function(){if(!a.link)return;if(window.Android&&Android.openUrl)Android.openUrl(a.link);else window.open(a.link,'_blank');};},
+ mount:function(root){var p=[].slice.call(root.querySelectorAll('main p')).filter(function(x){return x.textContent.trim()==='TRIP A';})[0];if(!p)return;
+  var row=p.parentElement.parentElement;row.innerHTML='';var el=document.createElement('div');el.id='ads';
+  el.style.cssText='flex:1;border:1px solid #D8DEE6;border-left:6px solid #F07C12;border-radius:14px;padding:14px 16px;min-height:104px;box-sizing:border-box;cursor:pointer';row.appendChild(el);ADS.draw();
+  if(!window._adT)window._adT=setInterval(function(){if(document.getElementById('ads')){ADS.i++;ADS.draw();}},6000);
+  if(!ADS.f||Date.now()-ADS.f>600000){ADS.f=Date.now();try{fetch(ADS.url+'?t='+Date.now()).then(function(r){return r.json();}).then(function(o){if(o&&o.pubs){DB.set('ads',JSON.stringify(o));ADS.draw();}}).catch(function(){});}catch(e){}}}};
 function nextOil(root){var r=0;root.querySelectorAll('main button').forEach(function(b){var m=/^\+ (\d+) km$/.exec(b.textContent.trim());if(m&&getComputedStyle(b).backgroundColor==='rgb(18, 69, 122)')r=+m[1];});return r;}
 window.onContact=function(name,num){var root=document.getElementById('app').firstElementChild;if(!root)return;var ins=root.querySelectorAll('main input');if(ins.length<3)return;
  function put(el,v){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
@@ -253,6 +273,7 @@ function decorate(){var app=document.getElementById('app'),root=app.firstElement
  var anch=function(rx){return Array.prototype.find.call(root.querySelectorAll('main a'),function(x){return rx.test(x.textContent);});};
  if(curName==='Entretien'){var an=anch(/^Continuer/);if(an)an.addEventListener('click',function(){var items=[];root.querySelectorAll('main button').forEach(function(b){if(b.querySelector('svg.svgi'))items.push(b.textContent.trim());});var ins=root.querySelectorAll('main input');DB.set('draft',JSON.stringify({items:items,date:ins[0]?ins[0].value:'',km:ins[1]?ins[1].value:'',oil:ins[2]?ins[2].value:'',nx:nextOil(root)}));});}
  if(curName==='Voiture'){var vi=root.querySelectorAll('main input')[9];if(vi&&!vi.value&&GPS.st().odo>0)vi.value=GPS.fmt(GPS.st().odo,0);var ae=anch(/^Enregistrer/);if(ae)ae.addEventListener('click',function(){var n=TR.num(vi?vi.value:'');if(n>0)GPS.setOdo(n);});}
+ if(curName==='Main')ADS.mount(root);
  if(curName==='Visa'){var vin=root.querySelectorAll('main input');if(vin.length>=3&&!root.querySelector('#pickc')){var vrow=vin[1].parentElement.parentElement;var pb=document.createElement('button');pb.id='pickc';pb.type='button';pb.innerHTML=ico('user',18)+'<span>Choisir dans les contacts</span>';pb.style.cssText='display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:10px;border-radius:10px;border:1px solid #12457A;background:#fff;color:#12457A;font:700 14px Inter,sans-serif';pb.addEventListener('click',function(){if(window.Android&&Android.pickContact)Android.pickContact();});vrow.insertAdjacentElement('afterend',pb);}
  var av=anch(/^Enregistrer au carnet/);if(av)av.addEventListener('click',function(){var ins=root.querySelectorAll('main input'),ta=root.querySelector('main textarea'),d={};try{d=JSON.parse(DB.get('draft')||'{}');}catch(e){}
   var tp='';root.querySelectorAll('main button').forEach(function(b){if(/^(Mécanique|Électrique)$/.test(b.textContent.trim())&&getComputedStyle(b).backgroundColor==='rgb(18, 69, 122)')tp=b.textContent.trim();});
