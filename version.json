@@ -3,13 +3,13 @@
   "code": 27,
   "name": "1.1.16",
   "file": "CarnetAuto-27.apk",
-  "sha256": "a946f0ad9a240761a0517aa98d2e1b766b7e4211f1d13bdcfb7a79825320de77",
-  "notes": "Témoins du tableau de bord : vrais symboles, classés par couleur"
+  "sha256": "694179e810ddf3cb55abc5f321490f06b0ea1635edb393485f98dd5b98af25bc",
+  "notes": "Choix du type de véhicule sur l'accueil (voiture, moto, camion, bus...)"
  },
  "web": {
-  "version": 19,
+  "version": 20,
   "minApk": 27,
-  "file": "app-19.html",
-  "sha256": "b70267754f6c82d9efd86e5d548939ef07809ead4cc25964024e06a04eeb6329"
+  "file": "app-20.html",
+  "sha256": "21010175b13cfa1723e8dccaed65d06f578a01c01924fd782dfe6946998a1e86"
  }
 }
