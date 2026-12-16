@@ -7,6 +7,24 @@
    "bg": "#FFF3E3"
   },
   {
+   "t": "Pneus : vérifie la pression",
+   "d": "Une pression correcte, c'est moins de carburant consommé et des pneus qui durent plus longtemps.",
+   "link": "",
+   "bg": "#EAF2FB"
+  },
+  {
+   "t": "Batterie fatiguée ?",
+   "d": "Démarrage difficile, voyants faibles : fais tester ta batterie avant la panne, pas après.",
+   "link": "",
+   "bg": "#EEF7EE"
+  },
+  {
+   "t": "Filtres propres, moteur en forme",
+   "d": "Filtre à air, à huile, à gasoil : les remplacer à temps protège le moteur et réduit la fumée.",
+   "link": "",
+   "bg": "#FFF8DC"
+  },
+  {
    "t": "Votre publicité ici",
    "d": "Garages, pièces auto, assurance : touchez les automobilistes qui utilisent Carnet Auto.",
    "link": "",
