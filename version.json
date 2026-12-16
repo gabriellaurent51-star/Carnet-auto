@@ -3,13 +3,13 @@
   "code": 27,
   "name": "1.1.16",
   "file": "CarnetAuto-27.apk",
-  "sha256": "0017e4d4b4e8e4c86b3c3a5462adb0cfef74e0f37de84d89d4ec0ac13a6600a9",
-  "notes": "Ruban publicitaire dynamique à la place des compteurs Trip"
+  "sha256": "a946f0ad9a240761a0517aa98d2e1b766b7e4211f1d13bdcfb7a79825320de77",
+  "notes": "Témoins du tableau de bord : vrais symboles, classés par couleur"
  },
  "web": {
-  "version": 18,
+  "version": 19,
   "minApk": 27,
-  "file": "app-18.html",
-  "sha256": "6e6ff02c8719fa00784fda4915e00c5aa0e7a9348104fec7fe5575ecbacd9111"
+  "file": "app-19.html",
+  "sha256": "b70267754f6c82d9efd86e5d548939ef07809ead4cc25964024e06a04eeb6329"
  }
 }
