@@ -1,15 +1,15 @@
 {
  "apk": {
-  "code": 25,
-  "name": "1.1.14",
-  "file": "CarnetAuto-25.apk",
-  "sha256": "22917029eb69da54052762f282d589af77e981aefb01b4ad5673bcad0d9ca2e8",
-  "notes": "Détection des mises à jour sans délai de cache"
+  "code": 26,
+  "name": "1.1.15",
+  "file": "CarnetAuto-26.apk",
+  "sha256": "29b13ce47ea948fc80a97e5b07ad4921d7af41e39235348af3f3c32c97acccc7",
+  "notes": "Graissage, fiche sans visa, choix du contact pour l'intervenant"
  },
  "web": {
-  "version": 16,
-  "minApk": 25,
-  "file": "app-16.html",
-  "sha256": "91b2545f61ed3ba188a1a2fdda4dd0e3f3213a40a2f0825e40cc10deecd14a46"
+  "version": 17,
+  "minApk": 26,
+  "file": "app-17.html",
+  "sha256": "eb6af9321363632b6eaec85e92b0867d1e13cfb4480c81b0bb2184e2030de799"
  }
 }
