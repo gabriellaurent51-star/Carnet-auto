@@ -3,13 +3,13 @@
   "code": 27,
   "name": "1.1.16",
   "file": "CarnetAuto-27.apk",
-  "sha256": "694179e810ddf3cb55abc5f321490f06b0ea1635edb393485f98dd5b98af25bc",
-  "notes": "Choix du type de véhicule sur l'accueil (voiture, moto, camion, bus...)"
+  "sha256": "927ee87f305e0e19ff4c5fa3ff6c1e2114f51acd703326f655001ad72cb5acb5",
+  "notes": "Choix du type et du véhicule à l'ouverture, plusieurs véhicules"
  },
  "web": {
-  "version": 20,
+  "version": 21,
   "minApk": 27,
-  "file": "app-20.html",
-  "sha256": "21010175b13cfa1723e8dccaed65d06f578a01c01924fd782dfe6946998a1e86"
+  "file": "app-21.html",
+  "sha256": "7810402f8f0bed2e6e4ab9018ddb5a90f7e1e984c7bbb1110290a13e0d22f04b"
  }
 }
