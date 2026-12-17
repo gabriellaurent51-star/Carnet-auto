@@ -3,13 +3,13 @@
   "code": 29,
   "name": "1.1.18",
   "file": "CarnetAuto-29.apk",
-  "sha256": "074a5623b87c16d36894c6d5b55d2c3cee32fbc03faa68b1d82cb4c9bcfd4fe5",
-  "notes": "Rappels par palier sur notification, paliers selon le type de véhicule, compteur mis à jour par les interventions"
+  "sha256": "d672cb28c5a5a7541a858ed0de43d69bbaad4a076dd2f36c672dec528e80e503",
+  "notes": "Rappels récurrents par notification, sans liste de paliers"
  },
  "web": {
-  "version": 23,
+  "version": 24,
   "minApk": 29,
-  "file": "app-23.html",
-  "sha256": "3f85ad137ce559b68d91e1cc08f3155d2fc2d6eb08a4a8da2f3de169ec63600c"
+  "file": "app-24.html",
+  "sha256": "bb9140b75baf76632173ce6e78c85c8be3266be6134675803f230d4e86171095"
  }
 }

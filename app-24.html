@@ -62,7 +62,7 @@ var GPS={d:{running:false,perm:true,speed:0,odo:0,a:0,b:0,isDemo:true},t:null,
   this.t=setInterval(function(){d.speed=48+Math.random()*14;var k=d.speed/3600;d.odo+=k;d.a+=k;d.b+=k;},1000);},
  stop:function(){if(window.Android){Android.stop();return;}this.d.running=false;this.d.speed=0;clearInterval(this.t);},
  reset:function(k){if(window.Android)Android.reset(k);else this.d[k]=0;},
- setOdo:function(km){if(window.Android)Android.setOdo(km);else this.d.odo=km;},
+ setOdo:function(km){try{VX.syncNative(km);}catch(e){}if(window.Android)Android.setOdo(km);else this.d.odo=km;},
  fmt:function(n,dec){return Number(n).toLocaleString('fr-FR',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});}};
 var UPD={st:function(){if(window.Android&&Android.updateState){try{return JSON.parse(Android.updateState());}catch(e){}}return {configured:false,code:0,name:'navigateur',avail:false,busy:false,pct:0,err:'',webReady:false,webv:0,last:0};},
  check:function(){if(window.Android&&Android.checkUpdate)Android.checkUpdate();},
@@ -74,18 +74,25 @@ setInterval(function(){if(pdown||(curName!=='Gps'&&curName!=='Main'&&curName!=='
  if(k!==lastKey){lastKey=k;draw();}},1000);
 
 /* ---- Paliers du carnet, véhicule enregistré ---- */
-var MSB={voiture:[[20000,'Révision complète pour prévenir les pannes'],[24000,'Check-up des suspensions · graissage'],[35000,'Plaquettes avant · vidange des ponts AV et AR'],[55000,'Pneus'],[60000,'Vidange de la boîte de vitesses'],[70000,'Plaquettes de freins arrière'],[80000,'Garnitures du frein à main'],[100000,'Batterie · check-up du véhicule'],[104000,'Courroie de distribution · climatisation'],[108000,'Embrayage · essuie-glaces · liquide de refroidissement']],
- moto:[[3000,'Vidange moteur · tension et graissage de la chaîne'],[6000,'Bougie · filtre à air · freins'],[12000,'Jeu aux soupapes · filtre à huile · liquide de frein'],[18000,'Pneus · roulements de direction'],[24000,'Chaîne et pignons · batterie'],[30000,'Révision complète · liquide de refroidissement']],
+/* Rappels : [pas, texte] reviennent tous les « pas » km ; FIXES = jalons uniques. Jamais affichés en liste : notification seulement. */
+var RS={voiture:[[20000,'Révision complète pour prévenir les pannes'],[24000,'Check-up des suspensions · graissage']],
+ moto:[[3000,'Vidange moteur · tension et graissage de la chaîne'],[6000,'Bougie · filtre à air · freins'],[12000,'Jeu aux soupapes · filtre à huile · liquide de frein'],[18000,'Pneus · roulements de direction'],[24000,'Chaîne et pignons · batterie']],
  tricycle:[[3000,'Vidange · graissage'],[6000,'Freins · bougie · filtre à air'],[10000,'Transmission (chaîne ou arbre) · amortisseurs'],[15000,'Pneus · batterie'],[20000,'Révision complète']],
- camion:[[10000,'Vidange moteur · filtres à huile et gasoil · graissage'],[20000,'Graissage général · freins · permutation des pneus'],[40000,'Huile de boîte et de ponts · filtre à air'],[60000,'Garnitures de frein · suspensions'],[100000,'Embrayage · courroies · liquide de refroidissement'],[150000,'Révision complète · injection']],
- bus:[[10000,'Vidange moteur · filtres · graissage'],[20000,'Freins · pneus · climatisation'],[40000,'Huile de boîte et de ponts · suspensions'],[60000,'Garnitures de frein · portes · batterie'],[100000,'Embrayage · courroies · refroidissement'],[150000,'Révision complète']],
+ camion:[[10000,'Vidange moteur · filtres à huile et gasoil · graissage'],[20000,'Graissage général · freins · permutation des pneus'],[40000,'Huile de boîte et de ponts · filtre à air'],[60000,'Garnitures de frein · suspensions'],[100000,'Embrayage · courroies · liquide de refroidissement']],
+ bus:[[10000,'Vidange moteur · filtres · graissage'],[20000,'Freins · pneus · climatisation'],[40000,'Huile de boîte et de ponts · suspensions'],[60000,'Garnitures de frein · portes · batterie'],[100000,'Embrayage · courroies · refroidissement']],
  engin:[[1000,'Graissage · niveaux'],[2500,'Vidange moteur · filtres'],[5000,'Huile hydraulique · transmission'],[10000,'Révision complète']]};
-MSB.pickup=MSB.voiture;
-function MILES_(){var t='voiture';try{t=VX.active().type||'voiture';}catch(e){}return MSB[t]||MSB.voiture;}
-function nextMile(odo){if(!(odo>0))return null;var M=MILES_();for(var i=0;i<M.length;i++)if(M[i][0]>odo)return {km:M[i][0],txt:M[i][1],left:M[i][0]-odo};return {done:true};}
+RS.pickup=RS.voiture;
+var FIXES={voiture:[[35000,'Plaquettes avant · vidange des ponts AV et AR'],[55000,'Pneus'],[60000,'Vidange de la boîte de vitesses'],[70000,'Plaquettes de freins arrière'],[80000,'Garnitures du frein à main'],[100000,'Batterie · check-up du véhicule'],[104000,'Courroie de distribution · climatisation'],[108000,'Embrayage · essuie-glaces · liquide de refroidissement']]};
+FIXES.pickup=FIXES.voiture;
+function msList(from,to){var t='voiture';try{t=VX.active().type||'voiture';}catch(e){}var out=[];
+ (RS[t]||RS.voiture).forEach(function(s){for(var k=Math.ceil(Math.max(from,1)/s[0])*s[0];k<=to;k+=s[0])out.push([k,s[1]]);});
+ (FIXES[t]||[]).forEach(function(f){if(f[0]>=from&&f[0]<=to)out.push([f[0],f[1]]);});
+ out.sort(function(a,b){return a[0]-b[0];});
+ var m=[];out.forEach(function(x){var l=m[m.length-1];if(l&&l[0]===x[0])l[1]+=' · '+x[1];else m.push([x[0],x[1]]);});return m;}
+function nextMile(odo){if(!(odo>0))return null;var M=msList(odo+1,odo+200000);return M.length?{km:M[0][0],txt:M[0][1],left:M[0][0]-odo}:{done:true};}
 function remindText(odo){var n=nextMile(odo),dd=DUE.get();
  if(dd&&odo>0){var rest=dd.km-odo;if(rest<=0)return dd.n+' à faire maintenant : prévue à '+GPS.fmt(dd.km,0)+' km, dépassée de '+GPS.fmt(-rest,0)+' km.';if(!n||n.done||rest<=n.left)return dd.n+' à '+GPS.fmt(dd.km,0)+' km. Dans '+GPS.fmt(rest,0)+' km.';}
- if(!n)return 'Renseigne le kilométrage de ta voiture (écran Suivi GPS) pour activer les rappels.';if(n.done)return 'Tous les repères du carnet sont passés. Continue les contrôles réguliers.';return GPS.fmt(n.km,0)+' km : '+n.txt+'. Dans '+GPS.fmt(n.left,0)+' km.';}
+ if(!n)return 'Renseigne le kilométrage de ta voiture (écran Suivi GPS) pour activer les rappels.';if(n.done)return 'Tous les repères du carnet sont passés. Continue les contrôles réguliers.';if(n.left>500)return 'Aucun rappel pour le moment. Tu seras prévenu par notification.';return GPS.fmt(n.km,0)+' km : '+n.txt+'. Dans '+GPS.fmt(n.left,0)+' km.';}
 GPS.today=function(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear();};
 var VEH={get:function(odo){var c=null;try{c=JSON.parse(DB.get('carnet.v'));}catch(e){}
  var pl=(DB.get('f:Voiture:0')||'').trim(),mk=(DB.get('f:Voiture:1')||'').trim(),md=(DB.get('f:Voiture:2')||'').trim();
@@ -146,7 +153,7 @@ var VX={_a:null,
    l=[rec];VX.save(l);if(!DB.get('vact'))DB.set('vact','1');}
   return l;},
  active:function(){var a=DB.get('vact')||'1',l=VX.list(),r=null;l.forEach(function(x){if(x.id===a)r=x;});return r||l[0];},
- syncNative:function(){try{var a=VX.active();DB.set('miles',JSON.stringify(MILES_().map(function(m){return {k:m[0],t:m[1]};})));DB.set('vid',a.id);DB.set('vlabel',VX.label(a));if(window.Android&&Android.checkNow)Android.checkNow();}catch(e){}},
+ syncNative:function(od){try{var a=VX.active();if(!(od>=0))od=GPS.st().odo||0;DB.set('miles',JSON.stringify(msList(Math.max(od-1000,1),od+30000).map(function(m){return {k:m[0],t:m[1]};})));DB.set('vid',a.id);DB.set('vlabel',VX.label(a));if(window.Android&&Android.checkNow)Android.checkNow();}catch(e){}},
  saveRec:function(rec){var l=VX.list();l.forEach(function(x,i){if(x.id===rec.id)l[i]=rec;});VX.save(l);try{VX.syncNative();}catch(e){}},
  locked:function(){return !VX.active().ready;},
  label:function(r){var n=(VX.raw(r.id,'f:Voiture:1')+' '+VX.raw(r.id,'f:Voiture:2')).trim();return n||VX.raw(r.id,'f:Voiture:0').trim()||('Véhicule '+r.id);},
@@ -245,7 +252,7 @@ var chromeReady=false;
 function goto(n){closeAll();if(n==='@add'){VX.add();return;}if(location.hash==='#'+n){window._fresh=true;draw();}else location.hash='#'+n;}
 function alerts(){var s=GPS.st(),L=[];
  var dd=DUE.get();if(dd&&s.odo>0){var rest=dd.km-s.odo;if(rest<=300)L.push({ic:'drop',t:rest<=0?dd.n+' à faire maintenant':dd.n+' proche',d:rest<=0?'Prévue à '+GPS.fmt(dd.km,0)+' km : vérifie ton compteur et fais-la sans attendre.':'Il reste '+GPS.fmt(rest,0)+' km avant la '+dd.n.toLowerCase()+' prévue à '+GPS.fmt(dd.km,0)+' km. Vérifie ton compteur.',go:'Rappels',urg:true});}
- var nm=nextMile(s.odo);if(nm&&!nm.done&&nm.left<=2000)L.push({ic:'disc',t:'Rappel d’entretien bientôt',d:GPS.fmt(nm.km,0)+' km : '+nm.txt+' (dans '+GPS.fmt(nm.left,0)+' km)',go:'Rappels',urg:true});
+ var nm=nextMile(s.odo);if(nm&&!nm.done&&nm.left<=500)L.push({ic:'disc',t:'Rappel d’entretien bientôt',d:GPS.fmt(nm.km,0)+' km : '+nm.txt+' (dans '+GPS.fmt(nm.left,0)+' km)',go:'Rappels',urg:true});
  if(VX.gpsOn()&&s.a>=4500)L.push({ic:'drop',t:'Vidange moteur proche',d:'Trip A : '+GPS.fmt(s.a,0)+' km, vidange à 5 000 km',go:'Entretien',urg:true});
  var up=UPD.st();if(up.avail)L.unshift({ic:'download',t:'Nouvelle version '+up.newName,d:'Touchez pour mettre à jour',go:'Maj',urg:true});else if(up.webReady)L.push({ic:'download',t:'Contenu mis à jour',d:'Rouvre l’application pour l’appliquer',go:'Maj'});
  if(!s.running&&VX.gpsOn())L.push({ic:'pin',t:'Suivi GPS arrêté',d:'Démarre-le pour compter les kilomètres',go:'Gps'});
@@ -380,21 +387,18 @@ VX.mountGps=function(root){var main=root.querySelector('main');if(!main)return;v
  kids.forEach(function(k){if(k.id==='gpsv')return;var t=k.innerText||'';if(!on&&/^\s*(Vitesse actuelle|Comment ça marche)/.test(t))k.style.display='none';else k.style.display='';});};
 
 VX.mountRappels=function(root){var main=root.querySelector('main');if(!main||main.querySelector('#rp'))return;
- var rec=VX.active(),odo=GPS.st().odo||0,M=MILES_(),dd=DUE.get();
+ var rec=VX.active(),odo=GPS.st().odo||0,dd=DUE.get();
  var box=document.createElement('div');box.id='rp';box.style.cssText='display:flex;flex-direction:column;gap:10px';
  var h=VX.el('div','background:#fff;border:1px solid #D8DEE6;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px');
  h.appendChild(VX.el('strong','font-size:14px;color:#12457A',VX.label(rec)+' · '+VT.name(rec.type||'voiture')));
  h.appendChild(VX.el('span','font-size:13px;color:#16202B',odo>0?'Compteur : '+GPS.fmt(odo,0)+' km':'Compteur non renseigné'));
- h.appendChild(VX.el('span','font-size:12px;line-height:1.4;color:#55616E',odo>0?'Une notification te prévient à 500 km avant chaque palier, puis quand il est atteint. Le compteur avance à chaque intervention enregistrée.':'Enregistre une intervention avec son kilométrage, ou cale le compteur (écran Suivi GPS), pour activer les rappels.'));
- box.appendChild(h);
- if(dd&&odo>0){var c=VX.el('div','background:#fff;border:1px solid #D8DEE6;border-left:6px solid #12457A;border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:2px');c.appendChild(VX.el('strong','font-size:15px;color:#12457A',GPS.fmt(dd.km,0)+' km · '+dd.n));var rest=dd.km-odo;c.appendChild(VX.el('p','margin:0;font-size:13px;color:#16202B',rest<=0?'À faire maintenant, dépassée de '+GPS.fmt(-rest,0)+' km.':'Prévue dans '+GPS.fmt(rest,0)+' km (échéance de ta dernière vidange).'));box.appendChild(c);}
- var nx=null;if(odo>0)for(var i=0;i<M.length;i++)if(M[i][0]>odo){nx=i;break;}
- M.forEach(function(m,i){var past=odo>0&&m[0]<=odo,isn=i===nx;
-  var c=VX.el('div','background:'+(past?'#F3F5F8':'#fff')+';border:1px solid #D8DEE6;border-left:6px solid '+(isn?'#F07C12':past?'#9AA5B1':'#D8DEE6')+';border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:2px');
-  c.appendChild(VX.el('strong','font-size:15px;color:'+(past?'#6B7683':'#12457A'),GPS.fmt(m[0],0)+' km'+(past?' · passé':'')));
-  c.appendChild(VX.el('p','margin:0;font-size:13px;line-height:1.4;color:'+(past?'#6B7683':'#16202B'),m[1]));
-  if(isn)c.appendChild(VX.el('p','margin:0;font-size:12px;font-weight:700;color:#B35A00','Prochain palier : dans '+GPS.fmt(m[0]-odo,0)+' km'));
-  box.appendChild(c);});
+ h.appendChild(VX.el('span','font-size:12px;line-height:1.4;color:#55616E',odo>0?'Les rappels arrivent par notification, au fur et à mesure des kilomètres, à 500 km avant puis quand le palier est atteint. Rien à consulter ici tant qu’il n’y a rien à faire.':'Enregistre une intervention avec son kilométrage, ou cale le compteur (écran Suivi GPS), pour activer les rappels.'));
+ box.appendChild(h);var n=0;
+ if(dd&&odo>0){n++;var c=VX.el('div','background:#fff;border:1px solid #D8DEE6;border-left:6px solid #12457A;border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:2px');c.appendChild(VX.el('strong','font-size:15px;color:#12457A',GPS.fmt(dd.km,0)+' km · '+dd.n));var rest=dd.km-odo;c.appendChild(VX.el('p','margin:0;font-size:13px;color:#16202B',rest<=0?'À faire maintenant, dépassée de '+GPS.fmt(-rest,0)+' km.':'Prévue dans '+GPS.fmt(rest,0)+' km.'));box.appendChild(c);}
+ if(odo>0)msList(odo-500,odo+500).forEach(function(m){n++;var left=m[0]-odo;var c=VX.el('div','background:#fff;border:1px solid #D8DEE6;border-left:6px solid #F07C12;border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:2px');
+  c.appendChild(VX.el('strong','font-size:15px;color:#12457A',GPS.fmt(m[0],0)+' km'));c.appendChild(VX.el('p','margin:0;font-size:13px;line-height:1.4;color:#16202B',m[1]));
+  c.appendChild(VX.el('p','margin:0;font-size:12px;font-weight:700;color:#B35A00',left>0?'Dans '+GPS.fmt(left,0)+' km':'Palier atteint'));box.appendChild(c);});
+ if(odo>0&&!n)box.appendChild(VX.el('div','background:#fff;border:1px solid #D8DEE6;border-radius:14px;padding:14px;font-size:13px;color:#16202B','Aucun rappel pour le moment. Tu seras prévenu par notification.'));
  box.appendChild(VX.el('p','margin:0;font-size:12px;line-height:1.4;color:#55616E',rec.type==='engin'?'Les engins se suivent souvent en heures de marche : adapte ces repères.':'Repères généraux : vérifie toujours le manuel de ton véhicule.'));
  main.innerHTML='';main.appendChild(box);};
 function nextOil(root){var r=0;root.querySelectorAll('main button').forEach(function(b){var m=/^\+ (\d+) km$/.exec(b.textContent.trim());if(m&&getComputedStyle(b).backgroundColor==='rgb(18, 69, 122)')r=+m[1];});return r;}
