@@ -1,15 +1,15 @@
 {
  "apk": {
-  "code": 27,
-  "name": "1.1.16",
-  "file": "CarnetAuto-27.apk",
-  "sha256": "927ee87f305e0e19ff4c5fa3ff6c1e2114f51acd703326f655001ad72cb5acb5",
-  "notes": "Choix du type et du véhicule à l'ouverture, plusieurs véhicules"
+  "code": 28,
+  "name": "1.1.17",
+  "file": "CarnetAuto-28.apk",
+  "sha256": "457ed57701ae89c0e5d84cd8dccde38a8d6ac19d8920bfca3052e29ce4f2110d",
+  "notes": "Sentinelle Auto : nouveau nom et logo, suivi GPS par véhicule, vidanges jusqu'à 15 000 km"
  },
  "web": {
-  "version": 21,
-  "minApk": 27,
-  "file": "app-21.html",
-  "sha256": "7810402f8f0bed2e6e4ab9018ddb5a90f7e1e984c7bbb1110290a13e0d22f04b"
+  "version": 22,
+  "minApk": 28,
+  "file": "app-22.html",
+  "sha256": "c1fe580bfaba13155d59909915cbbe662e8d712c9fd5eaab3594cc4b51b94a68"
  }
 }
