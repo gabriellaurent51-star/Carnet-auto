@@ -3,13 +3,13 @@
   "code": 29,
   "name": "1.1.18",
   "file": "CarnetAuto-29.apk",
-  "sha256": "d672cb28c5a5a7541a858ed0de43d69bbaad4a076dd2f36c672dec528e80e503",
-  "notes": "Rappels récurrents par notification, sans liste de paliers"
+  "sha256": "1a3a837594ceec44bf0138466efa4bc081784b20b230fc7275c2a6bd35e0335b",
+  "notes": "Correctifs : validation des kilométrages, saisies protégées, rappels et changement de véhicule, données corrompues"
  },
  "web": {
-  "version": 24,
+  "version": 25,
   "minApk": 29,
-  "file": "app-24.html",
-  "sha256": "bb9140b75baf76632173ce6e78c85c8be3266be6134675803f230d4e86171095"
+  "file": "app-25.html",
+  "sha256": "ee83bfa4c94e646d697f8722f3d8f1bb5e90e836f88dd900d95a6ea3c84052e8"
  }
 }
